@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Volt Link — Circuit Puzzle</title>
+  <script src="https://www.youtube.com/game_api/v1"></script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="app" class="app">
+    <aside class="rail" aria-label="Game controls and status">
+      <div class="brand-row">
+        <span class="brand-chip" aria-hidden="true"></span>
+        <span class="brand-name">VOLT LINK</span>
+      </div>
+
+      <div class="hud-stats">
+        <button id="btn-levels" type="button" class="stat-card stat-btn" command="show-modal" commandfor="levels-dialog" aria-label="Select level">
+          <span class="stat-label" id="lbl-level">LEVEL</span>
+          <span class="stat-value" id="val-level">01<span class="stat-sub">/30</span></span>
+        </button>
+
+        <div class="stat-card" aria-live="polite">
+          <span class="stat-label" id="lbl-moves">MOVES</span>
+          <span class="stat-value" id="val-moves">0<span class="stat-sub" id="val-par">/3</span></span>
+        </div>
+
+        <div class="stat-card stat-card-wide">
+          <span class="stat-label" id="lbl-score">SCORE</span>
+          <span class="stat-value stat-accent" id="val-score">0</span>
+        </div>
+
+        <div class="stat-card stat-card-wide">
+          <span class="stat-label" id="lbl-leds">LEDS</span>
+          <span class="stat-value" id="val-leds">0/1</span>
+        </div>
+      </div>
+
+      <nav class="toolbar" aria-label="Puzzle actions">
+        <button id="btn-hint" type="button" class="action-btn">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2Z"/></svg>
+          </span>
+          <span id="lbl-hint">Hint</span>
+        </button>
+
+        <button id="btn-reset" type="button" class="action-btn">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </span>
+          <span id="lbl-reset">Reset</span>
+        </button>
+
+        <button id="btn-help" type="button" class="action-btn" command="show-modal" commandfor="help-dialog">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.7"/><circle cx="12" cy="17.2" r="0.6" fill="currentColor"/></svg>
+          </span>
+          <span id="lbl-help">Guide</span>
+        </button>
+      </nav>
+    </aside>
+
+    <section class="stage" aria-label="Circuit board">
+      <div class="board-frame">
+        <canvas id="board" tabindex="0" aria-label="Volt Link circuit board"></canvas>
+      </div>
+
+      <div id="title-overlay" class="overlay">
+        <div class="overlay-card title-card">
+          <div class="logo-badge" aria-hidden="true">5V</div>
+          <h1 class="hero-title">VOLT LINK</h1>
+          <p id="lbl-tagline" class="hero-sub">Rotate copper traces to power every LED.</p>
+          <div class="tier-pills" aria-hidden="true">
+            <span class="tier-pill">4×4</span>
+            <span class="tier-pill">5×5</span>
+            <span class="tier-pill">6×6</span>
+            <span class="tier-pill">30</span>
+          </div>
+          <div class="overlay-actions">
+            <button id="btn-play" type="button" class="primary-btn">Play</button>
+            <button id="btn-title-levels" type="button" class="secondary-btn" command="show-modal" commandfor="levels-dialog">Levels</button>
+          </div>
+          <p id="lbl-controls-hint" class="micro-hint">Tap or click tiles • Arrow keys + Space</p>
+        </div>
+      </div>
+
+      <div id="win-overlay" class="overlay hidden" aria-live="polite">
+        <div class="overlay-card win-card">
+          <p id="win-kicker" class="kicker">CIRCUIT ONLINE</p>
+          <h2 id="win-title" class="win-title">Level 1 Clear!</h2>
+          <div id="win-stars" class="stars-row" aria-label="Stars earned"></div>
+          <div class="win-metrics">
+            <div>
+              <span id="lbl-win-moves" class="metric-label">Moves</span>
+              <strong id="win-moves" class="metric-val">3 / 3</strong>
+            </div>
+            <div>
+              <span id="lbl-win-score" class="metric-label">Total Score</span>
+              <strong id="win-score" class="metric-val">310</strong>
+            </div>
+          </div>
+          <p id="win-complete-msg" class="complete-msg hidden">All 30 circuits powered! You mastered the workbench.</p>
+          <div class="overlay-actions">
+            <button id="btn-next" type="button" class="primary-btn">Next Level</button>
+            <button id="btn-replay" type="button" class="secondary-btn">Replay</button>
+            <button id="btn-win-levels" type="button" class="secondary-btn" command="show-modal" commandfor="levels-dialog">Levels</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="overlay-card pause-card">
+          <h2 id="lbl-paused" class="win-title">Paused</h2>
+          <p id="lbl-paused-sub" class="hero-sub">Progress is saved automatically.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="levels-dialog" class="game-dialog" aria-labelledby="levels-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="levels-title" class="dialog-title">Select Circuit</h1>
+      <form method="dialog">
+        <button id="btn-close-levels" type="submit" value="close" class="dialog-close" autofocus aria-label="Close">✕</button>
+      </form>
+    </div>
+    <div id="levels-container" class="levels-container"></div>
+  </dialog>
+
+  <dialog id="help-dialog" class="game-dialog" aria-labelledby="help-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="help-title" class="dialog-title">Workbench Guide</h1>
+      <form method="dialog">
+        <button id="btn-close-help" type="submit" value="close" class="dialog-close" autofocus aria-label="Close">✕</button>
+      </form>
+    </div>
+    <div class="help-body">
+      <ol class="guide-list">
+        <li id="guide-1"><strong>Tap or click</strong> any unlocked copper trace to rotate it 90° clockwise.</li>
+        <li id="guide-2"><strong>Connect power (5V)</strong> to every LED dome until the whole circuit lights up.</li>
+        <li id="guide-3">Tiles with <strong>brass corner pins</strong> are fixed anchors. Match or beat Par for <strong>3 stars</strong>!</li>
+        <li id="guide-4">Keyboard: <strong>Arrow / WASD</strong> to move, <strong>Space / Enter</strong> to rotate, <strong>H</strong> for hint, <strong>R</strong> to reset.</li>
+      </ol>
+      <div class="setting-row">
+        <div>
+          <strong id="lbl-sfx-title">Sound Effects</strong>
+          <p id="lbl-sfx-desc" class="setting-sub">Tactile clicks and LED chimes (respects YouTube audio setting).</p>
+        </div>
+        <button id="btn-sfx-toggle" type="button" class="toggle-btn" aria-pressed="true">ON</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script defer src="./sdk.js"></script>
+  <script defer src="./audio.js"></script>
+  <script defer src="./levels.js"></script>
+  <script defer src="./game.js"></script>
+</body>
+</html>
