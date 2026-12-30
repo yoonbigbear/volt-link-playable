@@ -1,16 +1,16 @@
-# YouTube Playables Interest Form — 복사용 초안 (`Volt Link`)
+# YouTube Playables Interest Form — 복사용 초안 (`Volt Link` / `윤태웅`)
 
 공식 신청 양식:
 https://docs.google.com/forms/d/e/1FAIpQLSdvdQ0lgIq2369aemj1O6w8R8FwGn9O5ARRGODDDUbVINCRJQ/viewform
 
-> 참고: Google Forms는 본인 Google 계정 로그인 및 이메일 기록 동의가 필수라 최종 `제출(Submit)`은 브라우저에서 직접 클릭해야 합니다.
+> 참고: Google Forms는 **윤태웅 채널을 관리하는 Google 계정**으로 직접 로그인 및 이메일 기록 동의가 필수라 최종 `제출(Submit)`은 브라우저에서 직접 클릭해야 합니다.
 
 ---
 
 ## Page 1 of 2
 
 - **Email \***
-  - `[✓] Record my email address with my response` (권장 계정: `tw.yoon1989@gmail.com`)
+  - `[✓] Record my email address with my response` (윤태웅 채널 관리 Google 계정 — 기본 기재: `tw.yoon1989@gmail.com`)
 - **Please acknowledge the following: \***
   - `[✓] I understand the bullet points listed above.`
 - **How did you hear about YouTube Playables? \***
@@ -22,7 +22,7 @@ https://docs.google.com/forms/d/e/1FAIpQLSdvdQ0lgIq2369aemj1O6w8R8FwGn9O5ARRGODD
 
 - **Developer / Studio Name**
   ```text
-  방구석 전자공방 (RoomLab)
+  Taewoong Yoon (윤태웅)
   ```
 - **Contact Email**
   ```text
@@ -30,9 +30,8 @@ https://docs.google.com/forms/d/e/1FAIpQLSdvdQ0lgIq2369aemj1O6w8R8FwGn9O5ARRGODD
   ```
 - **YouTube Channel URL / Handle**
   ```text
-  https://www.youtube.com/channel/UCi97EsRmi5QUXSaHkBV3M2A
+  https://www.youtube.com/channel/UCOQOzqKCJrfk-MhouCvXWAw
   ```
-  (`@방구석전자공방`)
 - **Game Title**
   ```text
   Volt Link
@@ -59,11 +58,11 @@ https://docs.google.com/forms/d/e/1FAIpQLSdvdQ0lgIq2369aemj1O6w8R8FwGn9O5ARRGODD
   ```
 - **Where are your games currently published? / Previous publishing experience**
   ```text
-  Self-published HTML5 web demo on GitHub Pages (https://yoonbigbear.github.io/volt-link-playable/). We also operate the electronics/maker YouTube channel @방구석전자공방 (UCi97EsRmi5QUXSaHkBV3M2A), creating short-form Arduino and circuit tutorials.
+  Self-published HTML5 web demo on GitHub Pages (https://yoonbigbear.github.io/volt-link-playable/). Volt Link is an original indie puzzle game built for the 윤태웅 YouTube channel (https://www.youtube.com/channel/UCOQOzqKCJrfk-MhouCvXWAw).
   ```
 - **Why do you want to publish on YouTube Playables?**
   ```text
-  Our channel teaches hands-on Arduino and electronics projects through YouTube Shorts. Publishing Volt Link and future electronics-themed mini-games directly on YouTube Playables lets viewers move seamlessly from watching a circuit video to playing an interactive puzzle without leaving YouTube. Our games are lightweight, family-safe (general audience 13+), 100% self-contained, and engineered from day one to comply with YouTube Playables certification requirements.
+  I am an independent creator building lightweight, tactile HTML5 mini-games that players can enjoy instantly with zero downloads. Publishing Volt Link and upcoming casual puzzle games on YouTube Playables allows viewers on my YouTube channel (윤태웅) and players worldwide to discover and play directly inside YouTube. Every game is family-safe (general audience 13+), 100% self-contained, and engineered from day one to comply with YouTube Playables certification requirements.
   ```
 - **Ownership / Rights confirmation (있는 경우)**
   ```text

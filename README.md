@@ -1,6 +1,6 @@
 # Volt Link — Circuit Puzzle
 
-A tactile HTML5 PCB circuit puzzle game built specifically for **YouTube Playables** (`방구석 전자공방` / `@방구석전자공방`).
+A tactile HTML5 PCB circuit puzzle game built specifically for **YouTube Playables**.
 
 ## Live Demo
 - **Playable HTTPS URL (GitHub Pages):** https://yoonbigbear.github.io/volt-link-playable/
