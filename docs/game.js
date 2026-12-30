@@ -829,13 +829,22 @@
       if (tile.locked && tile.type !== 'empty') {
         var pinOff = cell * 0.35;
         var pinR = Math.max(2.1, cell * 0.042);
-        ctx.fillStyle = '#d4a65e';
-        ctx.beginPath();
-        ctx.arc(-pinOff, -pinOff, pinR, 0, Math.PI * 2);
-        ctx.arc(pinOff, -pinOff, pinR, 0, Math.PI * 2);
-        ctx.arc(-pinOff, pinOff, pinR, 0, Math.PI * 2);
-        ctx.arc(pinOff, pinOff, pinR, 0, Math.PI * 2);
-        ctx.fill();
+        var pinCoords = [
+          [-pinOff, -pinOff],
+          [pinOff, -pinOff],
+          [-pinOff, pinOff],
+          [pinOff, pinOff]
+        ];
+        for (var pk = 0; pk < pinCoords.length; pk += 1) {
+          ctx.fillStyle = '#d4a65e';
+          ctx.beginPath();
+          ctx.arc(pinCoords[pk][0], pinCoords[pk][1], pinR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255, 240, 200, 0.55)';
+          ctx.beginPath();
+          ctx.arc(pinCoords[pk][0] - pinR * 0.25, pinCoords[pk][1] - pinR * 0.25, pinR * 0.35, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       ctx.restore();
